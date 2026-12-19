@@ -10,10 +10,6 @@ from validator import validate_records, REQUIRED_COLUMNS
 st.set_page_config(page_title="Scheme Data Monitor", page_icon="📊", layout="wide")
 st.title("📊 Government Scheme Data Quality & Monitoring")
 st.caption("Prototype for validating and summarising scheme application records.")
-st.info(
-    "This demonstration uses synthetic sample records. Do not upload real beneficiary "
-    "personal data unless you have authorisation and appropriate safeguards."
-)
 
 with st.sidebar:
     st.header("Upload data")
