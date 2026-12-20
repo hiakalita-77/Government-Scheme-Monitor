@@ -23,16 +23,16 @@ A Python + Streamlit prototype that checks a CSV of scheme application records f
 ## Application Screenshots
 
 ### Main Dashboard
-![Main Dashboard](<img width="1915" height="1075" alt="Screenshot 2026-12-19 134330" src="https://github.com/user-attachments/assets/9865cb35-e255-4372-8534-d816af6e2c20" />
-)
+
+![Main Dashboard](https://github.com/user-attachments/assets/9865cb35-e255-4372-8534-d816af6e2c20)
 
 ### Data Quality Analysis
-![Data Quality Analysis](<img width="1915" height="1075" alt="Screenshot 2026-12-19 134330" src="https://github.com/user-attachments/assets/e355eb68-aac4-4d4a-8e60-c92d2a1196d2" />
-)
+
+![Data Quality Analysis](https://github.com/user-attachments/assets/e355eb68-aac4-4d4a-8e60-c92d2a1196d2)
 
 ### Validation Report
-![Validation Report](<img width="1917" height="1078" alt="Screenshot 2026-12-19 134420" src="https://github.com/user-attachments/assets/cf8da662-48fe-4342-84ef-e2b625537f1c" />
-)
+
+![Validation Report](https://github.com/user-attachments/assets/cf8da662-48fe-4342-84ef-e2b625537f1c)
 
 ## Run on Windows
 
