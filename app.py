@@ -98,4 +98,4 @@ with reports:
         col.download_button(label, frame.to_csv(index=False).encode('utf-8'), name, 'text/csv')
     st.dataframe(summary, width='stretch', hide_index=True)
 st.divider()
-st.caption('Educational prototype. Rule-based checks do not establish identity, eligibility, payment status or authenticity. Original project: Himangshu Das; dashboard adaptation: Hia Kalita.')
+
