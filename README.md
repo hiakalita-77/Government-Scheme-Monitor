@@ -1,102 +1,69 @@
-# Government Scheme Data Quality & Monitoring System
+# Government Scheme Monitor
 
-A Python + Streamlit prototype that checks a CSV of scheme application records for common data-quality problems and displays a dashboard.
-
-**Important:** The included records are synthetic examples, not real beneficiary data. This is an educational prototype, not an official government system. It does not verify identity, eligibility, or payment status.
+An educational Python dashboard for monitoring synthetic scheme applications and identifying data quality issues. This version extends the original Government Scheme Data Monitor with a redesigned analytics interface, searchable records and reporting tools.
 
 ## Features
 
-- Upload a CSV file or use the included synthetic sample.
-- Check duplicate application IDs.
-- Detect missing required fields.
-- Validate age, annual income, application date, status, and a four-digit account suffix.
-- Display application-status and data-quality charts.
-- Download a validation report, cleaned records, and summary CSV.
+- CSV upload and built-in synthetic sample dataset
+- Downloadable sample CSV
+- Application metrics and overall data quality score
+- Application status, district-wise and data quality charts
+- Duplicate ID, missing field and invalid value detection
+- Search by application ID or applicant name and filter by status or data quality
+- Export validation reports, valid records and summary CSVs
 
-## Tech stack
+## Technologies
 
-- Python
-- Pandas
-- Streamlit
-- Plotly
+Python, Streamlit, Pandas, Plotly, Git and GitHub.
 
-## Application Screenshots
+## Sample data and demo
 
-### Main Dashboard
+[Download the synthetic sample CSV](sample_data/sample_beneficiaries.csv). The app loads this sample automatically when no file is uploaded.
 
-![Main Dashboard](https://github.com/user-attachments/assets/9865cb35-e255-4372-8534-d816af6e2c20)
+Live demo: deployment pending.
 
-### Data Quality Analysis
+<!-- Add your new screenshots and confirmed live URL after testing. -->
 
-![Data Quality Analysis](https://github.com/user-attachments/assets/e355eb68-aac4-4d4a-8e60-c92d2a1196d2)
+## Run locally (Windows)
 
-### Validation Report
-
-![Validation Report](https://github.com/user-attachments/assets/cf8da662-48fe-4342-84ef-e2b625537f1c)
-
-## Run on Windows
-
-```bash
+```cmd
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-## Run on macOS/Linux
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-## CSV columns
-
-The uploaded CSV must contain these columns:
-
-`application_id, applicant_name, age, district, block, scheme_name, application_date, application_status, annual_income, bank_account_last4`
-
-Accepted application statuses: `Pending`, `Approved`, `Rejected`.
-
-The bank-account field is only a synthetic four-digit suffix in the demo. Never upload full bank account numbers, Aadhaar numbers, or other sensitive personal information.
-
-## Generate a fresh sample
-
-```bash
-python generate_sample.py
-```
+Open http://localhost:8501 in your browser.
 
 ## Project structure
 
 ```text
-government-scheme-data-monitor/
-├── app.py
-├── validator.py
-├── generate_sample.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-└── sample_data/
-    └── sample_beneficiaries.csv
+government-scheme-monitor/
+  app.py
+  validator.py
+  generate_sample.py
+  requirements.txt
+  README.md
+  .gitignore
+  sample_data/
+    sample_beneficiaries.csv
 ```
 
-## Validation logic
+## CSV schema
 
-The validation layer uses deterministic rules. A record is flagged if it has a duplicate application ID, missing required field, invalid age, negative/non-numeric income, invalid/future date, unsupported status, or a bank suffix that is not exactly four digits.
+`application_id, applicant_name, age, district, block, scheme_name, application_date, application_status, annual_income, bank_account_last4`
 
-The "cleaned records" download contains only rows that pass these checks. Passing these checks does **not** mean an applicant is eligible or that the record is authentic.
+Accepted statuses: Pending, Approved and Rejected. The existing rule-based validator checks duplicate IDs, required fields, age (0–120), non-negative income, valid non-future dates, status and four-digit bank suffixes. Cleaned records contain only rows passing all checks. Issue categories can overlap.
 
-## Limitations and future work
+Generate a fresh synthetic sample with `python generate_sample.py`.
 
-- The current rules are illustrative and should be reviewed with domain experts before real use.
-- It uses CSV files and does not have authentication, role-based access, audit logging, or a database.
-- It does not determine scheme eligibility.
-- Future improvements could include configurable validation rules, PostgreSQL integration, audit trails, user roles, and automated tests.
+## Limitations
 
-## Author
+This is not an official government service. It does not verify identity, eligibility, payments or authenticity. It has no authentication, database or audit logging. Use synthetic data only; never upload real beneficiary details, Aadhaar numbers or banking information.
 
-Himangshu Das 
-Github profile: himangshu-22
+## Credits
 
+- Original project and validation logic: [Himangshu Das](https://github.com/himangshu-22/Government-Scheme-Data-Monitor).
+- Dashboard adaptation and documentation: [Hia Kalita](https://github.com/hiakalita-77).
+
+Original attribution and Git history are retained. Publication is subject to permission from the original author or an applicable license.
