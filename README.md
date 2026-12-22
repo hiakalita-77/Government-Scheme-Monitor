@@ -61,9 +61,3 @@ Generate a fresh synthetic sample with `python generate_sample.py`.
 
 This is not an official government service. It does not verify identity, eligibility, payments or authenticity. It has no authentication, database or audit logging. Use synthetic data only; never upload real beneficiary details, Aadhaar numbers or banking information.
 
-## Credits
-
-- Original project and validation logic: [Himangshu Das](https://github.com/himangshu-22/Government-Scheme-Data-Monitor).
-- Dashboard adaptation and documentation: [Hia Kalita](https://github.com/hiakalita-77).
-
-Original attribution and Git history are retained. Publication is subject to permission from the original author or an applicable license.
