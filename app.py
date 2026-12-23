@@ -1,4 +1,4 @@
-"""Educational scheme monitoring dashboard, adapted from Himangshu Das's prototype."""
+"""Search government scheme applications and review data quality issues."""
 from pathlib import Path
 import pandas as pd
 import plotly.express as px
